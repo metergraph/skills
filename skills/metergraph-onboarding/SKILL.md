@@ -1,6 +1,6 @@
 ---
 name: metergraph-onboarding
-description: Guide a coding agent from an empty local or hosted MeterGraph workspace to a verified application trace, then hand off to workload and eval selection.
+description: Guide a coding agent from an empty local or hosted MeterGraph workspace to a verified application trace, including from an existing Langfuse setup, then hand off to workload and eval selection.
 ---
 
 # Set up MeterGraph through the first usable trace
@@ -111,6 +111,13 @@ command, then retry exact arguments with `consent_id` only after approval.
 Never approve for the person, fabricate a receipt or retry uncertain consumption.
 
 ## Instrument or import application traffic
+
+If the application already traces with Langfuse, follow
+[the Langfuse route](references/langfuse.md) instead of adding new
+instrumentation. It picks one of three paths: the hosted connector (default),
+the relay for a Langfuse on a private network, or dual export (Python SDK
+exporter, or a second OTLP exporter from Langfuse JS), and covers the region,
+the import filters and the checks for the first imported trace.
 
 Reuse the appropriate language/provider instructions and the repository prompt
 at https://www.metergraph.dev/docs/agents/instrument-a-repo/#verify-one-application-call, or a supported
