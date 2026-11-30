@@ -145,8 +145,13 @@ standard `OTLPTraceExporter` sends every span attribute as it is, including
 Langfuse's `langfuse.observation.input` and `.output`, and Langfuse's `mask`
 does not apply to it. Ask the workspace owner whether prompt and response
 text may be sent to MeterGraph. If not, wrap the exporter so it drops the
-content attributes (`langfuse.trace.*` and `langfuse.observation.*` input and
-output, `gen_ai.*` messages) and span events before sending; the guide's
+content attributes and span events before sending: `langfuse.trace.input`,
+`langfuse.trace.output`, `langfuse.observation.input` and `.output`,
+`gen_ai.input.messages`, `gen_ai.output.messages`,
+`gen_ai.system_instructions`, and the legacy `gen_ai.prompt` and
+`gen_ai.completion` keys, both bare and indexed (`gen_ai.prompt.0.content`).
+Keep `gen_ai.prompt.name` and `.version`: they name the prompt and hold no
+text. The guide's
 "Keep prompts and responses in the application" section has the wrapper.
 Calls still land with model, usage, cost, timing and attribution. The
 resource attribute `metergraph.content_opted_in: false` only stops
