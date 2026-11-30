@@ -136,12 +136,23 @@ deployment, from its OTLP guide
 provider in a module that `instrumentation.ts` imports inside `register()`
 for the Node.js runtime only; the guide shows both files. A separate
 provider loses the user, session, tags, environment and release that
-`LangfuseSpanProcessor` writes onto each span. Langfuse's `mask` does not
-apply to this exporter: if content must not leave, give the provider
-`resource: resourceFromAttributes({ "metergraph.content_opted_in": false })`
-(from `@opentelemetry/resources`). With
+`LangfuseSpanProcessor` writes onto each span. With
 `@langfuse/otel` 6, pin `@opentelemetry/exporter-trace-otlp-http` below
 0.300.
+
+**Content leaves the application on this path unless you strip it.** The
+standard `OTLPTraceExporter` sends every span attribute as it is, including
+Langfuse's `langfuse.observation.input` and `.output`, and Langfuse's `mask`
+does not apply to it. Ask the workspace owner whether prompt and response
+text may be sent to MeterGraph. If not, wrap the exporter so it drops the
+content attributes (`langfuse.trace.*` and `langfuse.observation.*` input and
+output, `gen_ai.*` messages) and span events before sending; the guide's
+"Keep prompts and responses in the application" section has the wrapper.
+Calls still land with model, usage, cost, timing and attribution. The
+resource attribute `metergraph.content_opted_in: false` only stops
+MeterGraph from storing content it has already received; it does not stop
+the content from being sent, so never offer it as the way to keep content
+in the application.
 
 ## 4. Verify
 
@@ -176,4 +187,5 @@ Use the parent skill's verification steps, with these expectations:
 | Relay `pull` returns 0 rows right after a run | Langfuse Cloud takes about half a minute to make observations readable. Wait and rerun |
 | JS dual export lands calls without user, tags or environment | The exporter is on a different provider from `LangfuseSpanProcessor` |
 | No prompt or response text on calls | Content was not opted in. That is the safe default; change it only with the owner's decision |
+| JS dual export must not send prompts or responses | Wrap the exporter to strip content attributes and events before sending. The `metergraph.content_opted_in` attribute alone still sends them |
 | Calls counted twice | Two paths read the same project. Keep one |
