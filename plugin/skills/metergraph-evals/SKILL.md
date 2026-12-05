@@ -159,10 +159,6 @@ before retrying.
 ## 5. When writing is not available
 
 Give the person the checks, rubric criteria and pass rule as a complete draft.
-The app's **Evaluation library** can show saved suites and apply one to a
-workload; it currently has no check editor. Do not tell the person to paste or
-create checks there.
-
 Saving needs an authorized connection with **Allow evaluation writes**, through
 `metergraph_save_evaluation_draft` over MCP or `metergraph tools call`, or an
 owner or member using the documented library save API. Name the missing
