@@ -1,6 +1,6 @@
 {
   "name": "metergraph",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "Price-check a repository's models, set up Metergraph, investigate workspace evidence, and choose, evaluate, analyze and rerun model swaps from your coding agent",
   "author": {
     "name": "Metergraph",
