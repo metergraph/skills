@@ -19,7 +19,7 @@ through the Metergraph connection and key you give your agent.
 Use repository `metergraph/skills`, branch `main`, and **plugin folder `plugin`**
 in the developer portal. The root is the development repository; submitting it
 also includes build/check scripts that the directory restricts to verified
-organizations. The generated `plugin/` folder contains all 12 skills, the plugin
+organizations. The generated `plugin/` folder contains all 13 skills, the plugin
 manifest, the square PNG icon, a short README and the license, with no scripts
 or symlinks. Existing CLI/skills.sh installation paths are unchanged.
 
@@ -182,6 +182,12 @@ Instrument an application and prove that its first real trace arrived.
 - Adding the Metergraph SDK to an existing codebase
 - Checking that a specific trace reached the intended workspace
 - Moving from an empty workspace to one with real traffic
+
+### metergraph-assess
+
+Ask “Can we make document extraction faster and more accurate?” to get a
+read-only baseline, missing evidence and a recommended next step before
+choosing a model or starting a paid run.
 
 ### metergraph-investigate
 
