@@ -1,5 +1,6 @@
 """Build/check the source-only directory submission from canonical skill files."""
 import argparse
+import json
 import os
 import struct
 from pathlib import Path
@@ -31,6 +32,17 @@ def expected_files():
     width, height = struct.unpack('>II', icon[16:24])
     if width != height or not 512 <= width <= 2048:
         raise ValueError('Icon must be square, 512–2048 pixels')
+    # Claude discovers OAuth from the HTTP challenge. Allow no embedded credentials,
+    # launch commands, extra servers or host-specific authentication extensions.
+    path = ROOT / '.mcp.json'
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as source:
+        if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+            raise ValueError('Expected a regular MCP configuration file')
+        config = source.read()
+    server = {'type': 'http', 'url': 'https://app.metergraph.dev/v1/agent/mcp'}
+    if json.loads(config) != {'mcpServers': {'metergraph': server}}:
+        raise ValueError('Expected only the hosted Metergraph HTTP server')
+    files['.mcp.json'] = config
     files['LICENSE.txt'] = (ROOT / 'LICENSE').read_bytes()
     files['README.md'] = (ROOT / 'PLUGIN_README.md').read_bytes()
     for name, content in files.items():

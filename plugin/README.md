@@ -11,18 +11,26 @@ alongside the existing price, setup and model swap workflows.
 
 ## Get started
 
-Price checking needs no account. Workspace workflows need a separately authorized
-Metergraph CLI or MCP connection. This plugin supplies instructions, not a bundled
-MCP server, hooks, background service or executable. It uses tools already available
-in the client; some setup workflows require a local shell and Docker. If a client
-cannot perform a step, the skill explains the limitation and hands it to the user.
+Install from the Metergraph marketplace in Claude Code with
+`/plugin install metergraph --marketplace metergraph/skills`.
+
+Price checks and draft evals need no account. For hosted workspace questions,
+open `/mcp` in Claude Code, select the plugin's Metergraph server and authenticate
+in your browser. Check the account, workspace and **Metadata** permission before
+approving. Cancel if the request includes content or replay. Ask Claude to verify
+the workspace and show your busiest routes. Never paste a key or code into chat.
+
+The plugin declares a remote HTTP server at `https://app.metergraph.dev/v1/agent/mcp`.
+Claude handles OAuth. Your client may contact Metergraph for discovery when the
+plugin loads. Results you request go to your client and are subject to its data
+policies. For customer-operated deployments, leave the hosted connection unused
+and follow the separate setup guide. Some workflows require a shell and Docker.
 
 Try asking
 
 - "Help me design evals for my feature before it has traffic."
 - "Is fine-tuning worth trying given my quality target?"
 - "How do I reuse my Langfuse judge?"
-
 - "Check this repository's models against public prices. Do not change the code."
 - "Show my Metergraph workspace's busiest routes for the last seven days."
 - "Help me plan a cheaper-model evaluation for one workload. Ask before running it."
@@ -32,7 +40,7 @@ Try asking
 - **Repository inspection:** price-check reads relevant source and sanitized example
   configuration. It excludes secret files. Only model identifiers and provider/channel
   names are sent to `https://app.metergraph.dev/v1/pricing/`; no account is required.
-- **Workspace operations:** authorized CLI/MCP calls go to the user's selected
+- **Separately authorized connections:** authorized CLI/MCP calls go to the user's selected
   Metergraph deployment (hosted at `https://app.metergraph.dev`, or a customer-operated
   deployment). Reads can return usage metadata and, where scoped and authorized,
   retained trace content. Trace content may contain personal data supplied by the

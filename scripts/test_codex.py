@@ -1,8 +1,13 @@
 """Offline regression checks for the two plugin distributions."""
 import io
 import json
+import re
+import shutil
 import unittest
 import zipfile
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import build_codex as codex
 import build_plugin as claude
@@ -11,6 +16,33 @@ import build_plugin as claude
 class PluginTests(unittest.TestCase):
     def setUp(self):
         self.files = codex.expected_files()
+
+    def test_claude_http_and_workflow_parity(self):
+        other = claude.expected_files()
+        url = json.loads(self.files['.mcp.json'])['mcpServers']['metergraph']['url']
+        self.assertEqual(json.loads(other['.mcp.json']),
+                         {'mcpServers': {'metergraph': {'type': 'http', 'url': url}}})
+        for name in ('setup', 'investigate'):
+            path = f'skills/metergraph-{name}/SKILL.md'
+            hosted = other[path].split(b'## Separately configured')[0]
+            self.assertEqual(set(re.findall(rb'metergraph_[a-z_]+', self.files[path])),
+                             set(re.findall(rb'metergraph_[a-z_]+', hosted)))
+
+    def test_claude_build_rejects_extra_authority(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for directory in ('.claude-plugin', 'skills'):
+                shutil.copytree(claude.ROOT / directory, root / directory)
+            for name in ('LICENSE', 'PLUGIN_README.md'):
+                shutil.copy(claude.ROOT / name, root / name)
+            config = json.loads((claude.ROOT / '.mcp.json').read_bytes())
+            with patch.object(claude, 'ROOT', root):
+                for change in ({'command': 'example'}, {'headers': {'Authorization': 'example'}},
+                               {'url': 'https://example.org/mcp'}):
+                    bad = dict(config['mcpServers']['metergraph'], **change)
+                    (root / '.mcp.json').write_text(json.dumps({'mcpServers': {'metergraph': bad}}))
+                    with self.assertRaisesRegex(ValueError, 'hosted Metergraph'):
+                        claude.expected_files()
 
     def test_shared_workflows(self):
         other = claude.expected_files()

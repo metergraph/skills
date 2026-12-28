@@ -5,6 +5,11 @@ description: Route Metergraph setup by client, execution runtime and deployment,
 
 # Use Metergraph with your agent
 
+For hosted access through the Claude plugin, start with `metergraph-setup`
+and use its metadata-only connection. Stop after that workflow for connection
+or workspace questions. Continue with separate setup only for an explicit
+instrumentation or other deployment request.
+
 Public setup: https://www.metergraph.dev/docs/guides/agent-access/
 Connection and troubleshooting: https://www.metergraph.dev/docs/guides/agent-access/
 Documentation index, every public page with a one-line summary: https://www.metergraph.dev/llms.txt
