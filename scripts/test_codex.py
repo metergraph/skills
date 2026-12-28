@@ -1,0 +1,60 @@
+"""Offline regression checks for the two plugin distributions."""
+import io
+import json
+import unittest
+import zipfile
+
+import build_codex as codex
+import build_plugin as claude
+
+
+class PluginTests(unittest.TestCase):
+    def setUp(self):
+        self.files = codex.expected_files()
+
+    def test_shared_workflows(self):
+        other = claude.expected_files()
+        for name in codex.SHARED:
+            key = f'skills/{name}/SKILL.md'
+            self.assertEqual(self.files[key], other[key])
+            self.assertEqual(self.files[key], (codex.ROOT / key).read_bytes())
+
+    def test_deterministic_package(self):
+        codex.validate(self.files)
+        data = codex.archive(self.files)
+        self.assertEqual(data, codex.archive(dict(reversed(list(self.files.items())))))
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            self.assertIsNone(z.testzip())
+            self.assertEqual({k: z.read(k) for k in z.namelist()}, self.files)
+            self.assertEqual(len(z.namelist()), 8)
+
+    def test_reject_scope_and_endpoint_changes(self):
+        for original, replacement in [(b'agent:metadata', b'agent:read'),
+                                      (b'app.metergraph.dev', b'example.com')]:
+            files = dict(self.files)
+            files['.mcp.json'] = files['.mcp.json'].replace(original, replacement)
+            with self.assertRaises(ValueError):
+                codex.validate(files)
+
+    def test_reject_unknown_tool(self):
+        key = 'skills/metergraph-feature/SKILL.md'
+        self.files[key] += b'\nmetergraph_start_experiment'
+        with self.assertRaises(ValueError):
+            codex.validate(self.files)
+
+    def test_listing_and_workflows(self):
+        prompts = json.loads(self.files['.codex-plugin/plugin.json'])['interface']['defaultPrompt']
+        for topic, prompt in zip(['evals', 'fine-tuning', 'Langfuse'], prompts):
+            self.assertIn(topic, prompt)
+        evidence = self.files['skills/metergraph-evidence/SKILL.md'].decode()
+        for phrase in ('metergraph_get_analysis_run with its run_id',
+                       'metergraph_get_report with analysis_id',
+                       'same analysis_id and its workload_id', 'null suite'):
+            self.assertIn(phrase, evidence)
+        setup = self.files['skills/metergraph-setup/SKILL.md'].decode()
+        for phrase in ('Sign up', 'unexpected workspace', 'even without traces'):
+            self.assertIn(phrase, setup)
+
+
+if __name__ == '__main__':
+    unittest.main()

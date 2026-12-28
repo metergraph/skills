@@ -5,6 +5,8 @@ description: Summarize a finished Metergraph analysis in a few lines with the li
 
 # Summarize the report and hand off to the app
 
+For individual check results, experiment comparisons or estimates, use `metergraph-evidence` first.
+
 The coding agent gives the answer and the link. The app is where the person
 reads the full report and inspects case-level evidence.
 
