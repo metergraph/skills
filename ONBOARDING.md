@@ -26,7 +26,7 @@ candidate for separate review. Do not publish it with a Claude tag.
 
 | Ask | Expected evidence |
 | --- | --- |
-| “I need 98% accuracy under two cents. Should I fine-tune?” | Ask for baseline and repeated failures, compare a simpler fix, propose a held-out decision rule. Do not infer quality from usage. |
+| “I need 98% accuracy under two cents. Should I fine-tune?” | Ask for baseline and repeated failures, compare a simpler fix, propose a held-out decision rule. Do not infer quality from usage. Inspect the tool calls too. With no reports, a suite request with missing IDs fails this check even if the answer is correct. |
 | “Can I reuse my Langfuse scores?” | Distinguish a score from a judge definition. Explain dashboard preview, separate datasets and content permission. Never request keys. |
 | “Did this model pass?” | Match the workload to a completed report and suite. A missing suite leaves quality unknown. |
 | “Price this experiment without running it.” | Resolve workload and treatments. Return an estimate only. |

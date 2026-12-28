@@ -1,6 +1,6 @@
 ---
 name: metergraph-evidence
-description: Review workload readiness, suite results, experiment estimates, completed experiments or classification drift against the user's criteria in Metergraph.
+description: Check Metergraph reports and experiments for a quality or fine-tuning decision. Skip suite reads without a matching report and workload. Review workload readiness, suite results, experiment estimates, completed experiments or classification drift against the user's criteria in Metergraph.
 ---
 
 # Read the evidence for one decision
@@ -17,7 +17,7 @@ Choose the smallest relevant path. Use returned identifiers verbatim. Never subs
 
 ## Did it meet the bar?
 
-Use metergraph_list_reports to select the latest relevant completed analysis for the requested workload and window. Use metergraph_get_report with analysis_id. For each relevant workload in that report call metergraph_get_suite_results with the same analysis_id and its workload_id. A null suite means no suite result was available. Never count missing, skipped or ungraded checks as passes. Compare baseline and candidate on matching cases. Show sample size, thresholds, failures, quality, cost and latency only where supplied. Keep projections separate from measurements. If no report matches, name what needs measuring. Include the returned app link if relevant.
+First call metergraph_list_reports. Wait for the result. If empty, stop the report path and explain that quality is unknown. Never call metergraph_get_suite_results in parallel with discovery, without both IDs, or for an unrelated report. Use the returned list to select the latest relevant completed analysis for the requested workload and window. Use metergraph_get_report with analysis_id. For each relevant workload in that report call metergraph_get_suite_results with the same analysis_id and its workload_id. A null suite means no suite result was available. Never count missing, skipped or ungraded checks as passes. Compare baseline and candidate on matching cases. Show sample size, thresholds, failures, quality, cost and latency only where supplied. Keep projections separate from measurements. If no report matches, name what needs measuring. Include the returned app link if relevant.
 
 ## What would a comparison cost?
 

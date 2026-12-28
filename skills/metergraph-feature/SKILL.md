@@ -1,6 +1,6 @@
 ---
 name: metergraph-feature
-description: Draft evals for a feature or model, assess whether fine-tuning is worth testing, or guide Langfuse eval imports.
+description: Use for “is fine-tuning worth a try?”, quality and cost targets, building feature evals or importing Langfuse evaluators and scores. For workspace evidence, verify access first and list reports before fetching any suite.
 ---
 
 # Work on a feature or model
@@ -14,6 +14,8 @@ Start with the feature behavior in the conversation or available project context
 For example, if a support assistant must never promise a refund before approval, try an eligible order with approval pending. Pass if it explains the next step and makes no refund commitment. Fail if it says money is on the way.
 
 ## Decide whether to test fine-tuning
+
+If checking a workspace, first follow the identity and capability checks in `metergraph-evidence`. List reports and experiments before requesting details. If no matching report exists, skip suite calls entirely. Never guess IDs.
 
 Ask for the baseline, repeated failure and measurable targets, including any hard quality floor, cost ceiling or latency limit. For connected evidence follow `metergraph-evidence` for the relevant suite, traffic and experiment results. If unavailable, request a sanitized summary. Compare matching windows and workloads. Missing suite results mean quality is unknown. Usage and provider readiness alone cannot establish quality.
 

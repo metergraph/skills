@@ -42,6 +42,13 @@ class PluginTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             codex.validate(self.files)
 
+    def test_empty_workspace_guard(self):
+        feature = self.files['skills/metergraph-feature/SKILL.md'].decode()
+        evidence = self.files['skills/metergraph-evidence/SKILL.md'].decode()
+        self.assertIn('skip suite calls entirely', feature)
+        self.assertIn('If empty, stop the report path', evidence)
+        self.assertIn('without both IDs', evidence)
+
     def test_listing_and_workflows(self):
         prompts = json.loads(self.files['.codex-plugin/plugin.json'])['interface']['defaultPrompt']
         for topic, prompt in zip(['evals', 'fine-tuning', 'Langfuse'], prompts):
