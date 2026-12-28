@@ -73,15 +73,9 @@ If the relay is missing, stop and direct the operator to the
 [Langfuse relay guide](https://www.metergraph.dev/docs/import/langfuse/).
 Resume only with a separately installed compatible relay (0.8.0 or newer).
 
-`.env` in the directory the relay runs from (values from the person's secret
-store, never from chat or the repository):
-
-```sh
-METERGRAPH_APP_TOKEN=<ingest key>
-LANGFUSE_PUBLIC_KEY=pk-lf-...
-LANGFUSE_SECRET_KEY=sk-lf-...
-LANGFUSE_BASE_URL=https://langfuse.internal.example.com
-```
+Have the operator configure the relay privately with the destination ingest
+key, the Langfuse project's public and secret keys, and its base URL. Never
+read credential files or ask the operator to share their contents.
 
 Backfill a bounded window first, without content unless the owner opted in:
 
@@ -116,22 +110,15 @@ provider.add_span_processor(BatchSpanProcessor(MetergraphGenAIExporter()))
 langfuse = Langfuse(tracer_provider=provider)
 ```
 
-The exporter reads `METERGRAPH_APP_TOKEN` (an ingest key) from the
-environment.
+The application supplies its Metergraph ingest key through its private
+runtime configuration. Never use the plugin's OAuth credentials for ingestion.
 
 **JavaScript or TypeScript** (Langfuse JS 4, 5 or 6): no MeterGraph package.
-Add a second processor to the **same** `NodeTracerProvider` as
-`LangfuseSpanProcessor`:
-
-```ts
-new BatchSpanProcessor(new OTLPTraceExporter({
-  url: process.env.METERGRAPH_OTLP_URL,
-  headers: { Authorization: `Bearer ${process.env.METERGRAPH_APP_TOKEN}` },
-}))
-```
-
-`METERGRAPH_OTLP_URL` is the full `/v1/traces` URL of the selected
-deployment, from its OTLP guide
+Add an OTLP HTTP trace exporter with a batch span processor to the **same**
+`NodeTracerProvider` as `LangfuseSpanProcessor`. Have the operator verify
+the deployment origin before configuring bearer authentication. Send the
+ingest key only to that deployment’s trace endpoint. Follow the application
+configuration example in the OTLP guide
 (https://www.metergraph.dev/docs/instrument/otlp/). In Next.js, build the
 provider in a module that `instrumentation.ts` imports inside `register()`
 for the Node.js runtime only; the guide shows both files. A separate
