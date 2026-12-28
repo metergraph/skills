@@ -20,8 +20,9 @@ Edit the shared workflows in [feature design](skills/metergraph-feature/SKILL.md
 and [workspace evidence](skills/metergraph-evidence/SKILL.md). Both packages
 consume these files verbatim. The Codex listing, icons, metadata-only OAuth
 configuration and connection-specific setup and telemetry instructions live
-under `codex/`. The Claude package includes the full skill set and uses the
-user's existing tools. Never copy broader CLI permissions into hosted setup.
+under `codex/`. Claude uses the root `.mcp.json` for native HTTP OAuth discovery.
+Both packages target the same hosted endpoint. Claude also includes the full
+skill set for separately configured CLI and customer-operated deployments. Never copy broader CLI permissions into hosted setup.
 
 Run `python3 scripts/build_plugin.py` to refresh Claude, then
 `sh scripts/package.sh` for individual skills and `python3 scripts/build_codex.py` for the versioned Codex ZIP
@@ -34,7 +35,7 @@ either plugin. See [onboarding checks](ONBOARDING.md).
 Use repository `metergraph/skills`, branch `main`, and **plugin folder `plugin`**
 in the developer portal. The root is the development repository; submitting it
 also includes build/check scripts that the directory restricts to verified
-organizations. The generated `plugin/` folder contains all 14 skills, the plugin
+organizations. The generated `plugin/` folder contains all 15 skills, the HTTP MCP configuration, the plugin
 manifest, the square PNG icon, a short README and the license, with no scripts
 or symlinks. Existing CLI/skills.sh installation paths are unchanged.
 
@@ -109,6 +110,11 @@ Or inside Claude Code: `/plugin marketplace add metergraph/skills`, then
 `/plugin install metergraph@metergraph`. Plugin skills are namespaced, for
 example `/metergraph:metergraph-analyze`. Restart Claude Code after installing.
 
+For hosted access, open `/mcp`, choose the plugin's Metergraph server and
+authenticate in the browser. Confirm your workspace and Metadata access only.
+Then ask Claude to verify the connection with `/metergraph:metergraph-setup`.
+For a customer-operated deployment, skip hosted authorization.
+
 ### Claude Desktop
 
 Open **Customize → Plugins → Add marketplace** and enter `metergraph/skills`, then
@@ -137,11 +143,10 @@ Code, `.agents/skills/` for Codex, or `.cursor/skills/` for Cursor.
 
 ## Connect Metergraph
 
-Every skill except `metergraph`, `metergraph-price-check` and `metergraph-local-bundle` needs your agent connected
-to a workspace, through either the [Metergraph CLI](https://github.com/metergraph/cli) or
-the Agent Access MCP server. Both reach the same tools with the same key: agents with a
-shell (Claude Code, Codex, Cursor) use the CLI, and clients without one (Claude Desktop,
-ChatGPT) use MCP. Use the `metergraph` skill, or follow the
+Price checks and draft feature evals can run without a workspace. For hosted
+metadata reads, use the Claude plugin’s OAuth connection. For other deployments
+or separately authorized operations use the [Metergraph CLI](https://github.com/metergraph/cli)
+or the appropriate MCP connection. Follow the
 [agent access guide](https://www.metergraph.dev/docs/guides/agent-access/). The
 [MCP server guide](https://www.metergraph.dev/docs/guides/mcp-server/) lists the tools,
 and which access role each one needs.

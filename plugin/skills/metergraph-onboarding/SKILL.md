@@ -5,6 +5,11 @@ description: Guide a coding agent from an empty local or hosted MeterGraph works
 
 # Set up MeterGraph through the first usable trace
 
+For hosted access through the Claude plugin, start with `metergraph-setup`
+and use its metadata-only connection. Stop after that workflow for connection
+or workspace questions. Continue with separate setup only for an explicit
+instrumentation or other deployment request.
+
 If the user wants to design checks before sending traffic, start with `metergraph-feature`. For an existing Langfuse judge, use its import instructions. Instrumentation alone will not import evaluator definitions.
 
 For open-ended setup, summarize verified workspace access in one sentence.

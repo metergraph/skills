@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "metergraph": {
+      "type": "http",
+      "url": "https://app.metergraph.dev/v1/agent/mcp"
+    }
+  }
+}

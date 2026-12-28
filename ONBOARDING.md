@@ -5,7 +5,20 @@ Build from a clean checkout with `python3 scripts/build_plugin.py --check`,
 `plugin/` using `claude plugin validate plugin`. The Codex build is a
 candidate for separate review. Do not publish it with a Claude tag.
 
-## First use
+## Claude first use
+
+1. In a disposable Claude Code profile, add the local repository with
+   `claude plugin marketplace add "$PWD"` and install `metergraph@metergraph`.
+   From outside the repository run `claude mcp list`. Verify a single
+   plugin-provided HTTP server at `https://app.metergraph.dev/v1/agent/mcp`.
+2. Open `/mcp` and authenticate. Confirm the intended workspace and Metadata
+   permission only. Check a denied request stops without a CLI fallback.
+3. Repeat with the directory candidate in a clean client. Check Claude's
+   cloud registration separately from the Claude Code loopback flow.
+   Complete the setup prompts in steps 3 and 4 below and the follow-ups.
+   Do not record any credentials or returned authorization URLs.
+
+## Codex first use
 
 1. Extract the versioned Codex ZIP under a temporary local marketplace. Install
    it with `codex plugin add metergraph@<marketplace>` using a fresh CODEX_HOME.
