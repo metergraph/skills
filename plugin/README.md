@@ -5,8 +5,9 @@
 [Documentation](https://www.metergraph.dev/docs/) ·
 [Terms of Service](https://www.metergraph.dev/terms)
 
-Twelve skills to check model list prices, connect Metergraph, investigate LLM
-usage, and evaluate model changes against authorized workspace evidence.
+Draft eval cases for a feature, reuse Langfuse checks and decide whether to test
+fine-tuning. Review suite results, estimate comparisons and investigate traffic
+alongside the existing price, setup and model swap workflows.
 
 ## Get started
 
@@ -16,7 +17,11 @@ MCP server, hooks, background service or executable. It uses tools already avail
 in the client; some setup workflows require a local shell and Docker. If a client
 cannot perform a step, the skill explains the limitation and hands it to the user.
 
-Try these prompts:
+Try asking
+
+- "Help me design evals for my feature before it has traffic."
+- "Is fine-tuning worth trying given my quality target?"
+- "How do I reuse my Langfuse judge?"
 
 - "Check this repository's models against public prices. Do not change the code."
 - "Show my Metergraph workspace's busiest routes for the last seven days."

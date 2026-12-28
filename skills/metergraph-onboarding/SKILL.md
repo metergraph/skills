@@ -5,6 +5,15 @@ description: Guide a coding agent from an empty local or hosted MeterGraph works
 
 # Set up MeterGraph through the first usable trace
 
+If the user wants to design checks before sending traffic, start with `metergraph-feature`. For an existing Langfuse judge, use its import instructions. Instrumentation alone will not import evaluator definitions.
+
+For open-ended setup, summarize verified workspace access in one sentence.
+Continue the stated task first. Without traces, ask what the feature must do
+and which mistake matters most. Give a synthetic input and an observable pass
+rule. With existing results, use `metergraph-evidence` to check a release
+criterion. Continue the trace walkthrough below when the person wants to
+instrument their application.
+
 Confirm the user's deployment choice, application repository, target workspace,
 coding client and whether they want SDK instrumentation or an existing supported
 import. Use the actual MeterGraph origin the user selected. Do not guess an

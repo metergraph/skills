@@ -5,6 +5,8 @@ description: Use when defining or refining the quality bar for a Metergraph work
 
 # Define or refine the eval
 
+For a new feature without a workload, a fine-tuning decision or a Langfuse import, start with `metergraph-feature`. Return a draft without requiring traces. Continue here for authorized validation or assignment.
+
 Without a quality bar, an analysis can rank candidates but not say which ones
 are safe to switch to. The goal is a saved, versioned eval bound to the
 workload, or, when the key cannot write evals, a complete draft for someone

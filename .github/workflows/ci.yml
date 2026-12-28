@@ -30,11 +30,16 @@ jobs:
       - name: Check directory submission matches source
         run: python3 scripts/build_plugin.py --check
 
+      - name: Check hosted plugin and shared skill parity
+        run: python3 scripts/test_codex.py
+
       - name: Security regressions
         run: python3 scripts/test_security.py
 
       - name: Build skill archives
-        run: sh scripts/package.sh
+        run: |
+          sh scripts/package.sh
+          python3 scripts/build_codex.py
 
   skills-installer:
     name: Install with npx skills

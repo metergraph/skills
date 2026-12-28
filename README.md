@@ -14,12 +14,27 @@ The skills follow the [Agent Skills](https://agentskills.io/) format. They are
 instructions, not code: they add no tools and no access, and everything they do goes
 through the Metergraph connection and key you give your agent.
 
+## Hosted Codex and Claude plugins
+
+Edit the shared workflows in [feature design](skills/metergraph-feature/SKILL.md)
+and [workspace evidence](skills/metergraph-evidence/SKILL.md). Both packages
+consume these files verbatim. The Codex listing, icons, metadata-only OAuth
+configuration and connection-specific setup and telemetry instructions live
+under `codex/`. The Claude package includes the full skill set and uses the
+user's existing tools. Never copy broader CLI permissions into hosted setup.
+
+Run `python3 scripts/build_plugin.py` to refresh Claude, then
+`sh scripts/package.sh` for individual skills and `python3 scripts/build_codex.py` for the versioned Codex ZIP
+in `dist/`. Run `python3 scripts/test_codex.py` before submitting. The Codex
+manifest and Claude tag have independent versions. Building does not submit
+either plugin. See [onboarding checks](ONBOARDING.md).
+
 ## Claude directory submission
 
 Use repository `metergraph/skills`, branch `main`, and **plugin folder `plugin`**
 in the developer portal. The root is the development repository; submitting it
 also includes build/check scripts that the directory restricts to verified
-organizations. The generated `plugin/` folder contains all 12 skills, the plugin
+organizations. The generated `plugin/` folder contains all 14 skills, the plugin
 manifest, the square PNG icon, a short README and the license, with no scripts
 or symlinks. Existing CLI/skills.sh installation paths are unchanged.
 
@@ -206,6 +221,13 @@ the report.
 - Starting a model-swap analysis from your agent
 - Reading what a finished analysis recommends
 
+### Start with a feature or a decision
+
+| Skill | When to use it |
+| --- | --- |
+| [Feature design](skills/metergraph-feature/SKILL.md) | Turn a feature description into test cases, plan a Langfuse import or decide whether to try fine-tuning. Start here without traces. |
+| [Workspace evidence](skills/metergraph-evidence/SKILL.md) | Review suite results, estimates, experiments and drift using authorized metadata. Missing quality evidence stays unknown. |
+
 ### The model-swap workflow
 
 Six skills take a workload from choice to a rerun. You choose, define and rerun from your
@@ -228,6 +250,10 @@ choose workload → choose traces and models → define or refine eval → run a
 | [`metergraph-iterate`](skills/metergraph-iterate/SKILL.md) | Refine and rerun: one change, a new approved run, an honest comparison |
 
 ## Example prompts
+
+- “My refund assistant must never promise money before approval. How should I test it?”
+- “We need 98% accuracy under two cents per request. Is fine-tuning worth a trial?”
+- “I have Langfuse scores. What do I need to reuse the judge?”
 
 ```
 Check this repo's LLM calls against Metergraph's pricing and flag cheaper options.

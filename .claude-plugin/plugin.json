@@ -1,7 +1,7 @@
 {
   "name": "metergraph",
-  "version": "0.7.5",
-  "description": "Price-check a repository's models, set up Metergraph, investigate workspace evidence, and choose, evaluate, analyze and rerun model swaps from your coding agent",
+  "version": "0.8.0",
+  "description": "Draft feature evals, plan Langfuse imports, assess fine-tuning and compare experiments alongside Metergraph setup, pricing, investigations and model swaps.",
   "author": {
     "name": "Metergraph",
     "url": "https://www.metergraph.dev"

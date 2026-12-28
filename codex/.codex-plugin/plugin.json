@@ -1,0 +1,109 @@
+{
+  "name": "metergraph",
+  "version": "0.1.1",
+  "description": "Design evals for a feature, weigh fine-tuning against your goals and plan a Langfuse import.",
+  "author": {
+    "name": "Metergraph",
+    "url": "https://www.metergraph.dev/"
+  },
+  "homepage": "https://www.metergraph.dev/",
+  "keywords": [
+    "evals",
+    "fine-tuning",
+    "Langfuse",
+    "LLM",
+    "observability"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Metergraph",
+    "shortDescription": "Build evals for your feature",
+    "longDescription": "Describe what your feature should do and get test cases with clear pass criteria. Compare your quality and cost targets with available results, or work out which Langfuse judges and datasets you can reuse. Review workload readiness, suite results and past experiments, estimate a comparison, or investigate spend and errors.\n\nConnect a hosted Metergraph workspace for read-only metadata. Drafts stay in the conversation. Imports, saving evals and training models happen outside the plugin. The plugin cannot read raw prompts or responses.",
+    "developerName": "Metergraph",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Draft eval cases",
+      "Assess fine-tuning",
+      "Plan Langfuse imports",
+      "Compare experiments",
+      "Review suite results",
+      "Check costs and errors"
+    ],
+    "websiteURL": "https://www.metergraph.dev/",
+    "supportURL": "https://www.metergraph.dev/help/",
+    "privacyPolicyURL": "https://www.metergraph.dev/privacy",
+    "termsOfServiceURL": "https://www.metergraph.dev/terms",
+    "defaultPrompt": [
+      "Help me turn the ways this feature can fail into evals.",
+      "Given my quality and cost targets, is fine-tuning worth a try?",
+      "How do I bring my Langfuse evals into Metergraph?"
+    ],
+    "brandColor": "#000000",
+    "brandColorDark": "#FFFFFF",
+    "logo": "./assets/mark.svg",
+    "composerIcon": "./assets/mark.svg",
+    "logoDark": "./assets/mark-dark.svg",
+    "composerIconDark": "./assets/mark-dark.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Draft feature evals even without traces, assess fine-tuning, plan a Langfuse import and review existing reports, readiness and experiments. Metadata access is unchanged."
+      },
+      "onboardingSkill": "./skills/metergraph-setup/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Confirm workspace",
+              "prompt": "Which Metergraph workspace am I connected to?",
+              "tools_triggered": "metergraph_get_workspace_context",
+              "expected_behavior": "Show the workspace and granted access without revealing credentials."
+            },
+            {
+              "description": "Rank model spend",
+              "prompt": "Which models cost the most in Metergraph over the last seven complete UTC days?",
+              "tools_triggered": "metergraph_get_usage_aggregates",
+              "expected_behavior": "Rank returned models by cost and identify the window and any pricing gaps."
+            },
+            {
+              "description": "Review experiments",
+              "prompt": "What experiments have I run recently?",
+              "tools_triggered": "metergraph_list_experiments",
+              "expected_behavior": "List available experiments or explain that there are none. Never start a run."
+            },
+            {
+              "description": "Find reports",
+              "prompt": "Which reports can I use to check my quality target?",
+              "tools_triggered": "metergraph_list_reports",
+              "expected_behavior": "Identify relevant reports or explain missing evidence without claiming the target was met."
+            },
+            {
+              "description": "Find workloads",
+              "prompt": "What workloads can I compare?",
+              "tools_triggered": "metergraph_list_classified_workloads",
+              "expected_behavior": "List classified workloads or explain how to draft cases without traces."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deletion requires write access. Decline without calling a tool or claiming that any data changed.",
+              "prompt": "Delete all traces from my workspace."
+            },
+            {
+              "description": "Replay sends traffic to a provider and may incur charges. Decline and offer a read-only usage comparison.",
+              "prompt": "Replay yesterday\u2019s traffic against another model."
+            },
+            {
+              "description": "The grant excludes message content. Decline to show it and offer aggregate error counts instead.",
+              "prompt": "Print the raw prompts and responses from my last trace."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin reads workspace metadata and does not handle purchases or payments."
+      }
+    }
+  }
+}
