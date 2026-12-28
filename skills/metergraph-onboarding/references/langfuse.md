@@ -69,9 +69,9 @@ fill the form, they enter the keys themselves.
 Runs where it can reach both Langfuse and MeterGraph. Needs an ingest key
 from the MeterGraph **Keys** page, never the agent's Agent Access key.
 
-```sh
-pip install -U 'metergraphrelay>=0.8.0'
-```
+If the relay is missing, stop and direct the operator to the
+[Langfuse relay guide](https://www.metergraph.dev/docs/import/langfuse/).
+Resume only with a separately installed compatible relay (0.8.0 or newer).
 
 `.env` in the directory the relay runs from (values from the person's secret
 store, never from chat or the repository):
