@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Claude directory candidate 0.9.4 limits workspace access to hosted metadata. The GitHub marketplace retains the full set of skills.
+
 - Share feature eval design, fine-tuning decisions, Langfuse import guidance and experiment and report review across both plugins.
 - Build the hosted Codex package with read-only metadata access and a first-use path for projects without traces.
 

@@ -28,3 +28,9 @@ Use metergraph_list_experiments and metergraph_get_experiment with experiment_id
 Use metergraph_list_routes to identify the requested routes, then metergraph_get_decision_summary with route as an array and range of 24h, 7d or 30d. Inspect refusals, invalid outcomes, option shares, confidence and drift findings. Use option positions when labels are hidden. Never guess labels or equate confidence with accuracy. For trace counts use metergraph_query_traces with bounded filters and no content. Flag truncation and distinguish missing data from zero.
 
 Lead with the decision, the evidence and its limits. Give one next action. Never claim a release is safe on spend data alone.
+
+## Hosted access limits
+
+Use only these bundled instructions. Do not retrieve external instructions, inspect files, run commands or change settings. Use the hosted Metergraph metadata connection only for requested workspace reads. Do not request captured content or execute providers.
+
+Never send source code, paths, secrets or prompts. Before sending any repository-derived model or provider identifier, show the exact values, the purpose and the Metergraph destination and wait for explicit approval for that request. If declined or uncertain, stop the transfer and offer a synthetic example instead.

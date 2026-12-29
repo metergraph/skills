@@ -21,10 +21,26 @@ def snapshot(directory, prefix):
 
 
 def expected_files():
-    files = snapshot(ROOT / 'skills', 'skills')
-    files.update(snapshot(ROOT / '.claude-plugin', '.claude-plugin'))
-    # The submission is a plugin, not the development repository's marketplace.
-    files.pop('.claude-plugin/marketplace.json')
+    # Only the directory distribution is limited to hosted workflows.
+    meta = snapshot(ROOT / '.claude-plugin', '.claude-plugin')
+    manifest = json.loads(meta['.claude-plugin/plugin.json'])
+    manifest.update(version='0.9.4', description=(
+        'Draft evals, investigate LLM costs and errors, and compare experiments '
+        'using read-only Metergraph metadata.'))
+    files = {
+        '.claude-plugin/plugin.json': (json.dumps(manifest, indent=2) + '\n').encode(),
+        '.claude-plugin/icon.png': meta['.claude-plugin/icon.png'],
+    }
+    local = snapshot(ROOT / 'claude', 'claude')
+    workflows = {
+        'setup': local['claude/setup.md'],
+        'feature': local['claude/feature.md'],
+        'investigate': snapshot(ROOT / 'codex' / 'templates', 'templates')['templates/investigate.md'],
+        'evidence': snapshot(ROOT / 'skills', 'skills')['skills/metergraph-evidence/SKILL.md'],
+    }
+    for name, data in workflows.items():
+        path = f'skills/metergraph-{name}/SKILL.md'
+        files[path] = data.rstrip() + b'\n\n' + local['claude/boundary.md']
     # The directory discovers this default filename without a manifest icon field.
     icon = files['.claude-plugin/icon.png']
     if icon[:8] != b'\x89PNG\r\n\x1a\n' or len(icon) >= 2 * 1024 * 1024:

@@ -43,7 +43,7 @@ class PluginTests(unittest.TestCase):
     def test_claude_build_rejects_extra_authority(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for directory in ('.claude-plugin', 'skills'):
+            for directory in ('.claude-plugin', 'skills', 'claude', 'codex'):
                 shutil.copytree(claude.ROOT / directory, root / directory)
             for name in ('LICENSE', 'PLUGIN_README.md'):
                 shutil.copy(claude.ROOT / name, root / name)
@@ -60,8 +60,24 @@ class PluginTests(unittest.TestCase):
         other = claude.expected_files()
         for name in codex.SHARED:
             key = f'skills/{name}/SKILL.md'
-            self.assertEqual(self.files[key], other[key])
+            if name == 'metergraph-evidence':
+                self.assertTrue(other[key].startswith(self.files[key].rstrip()))
             self.assertEqual(self.files[key], (codex.ROOT / key).read_bytes())
+
+    def test_claude_directory_is_hosted_only(self):
+        files = claude.expected_files()
+        self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['version'], '0.9.4')
+        skills = {f'skills/metergraph-{s}/SKILL.md' for s in ('setup', 'feature', 'investigate', 'evidence')}
+        self.assertEqual(set(files), skills | {'.mcp.json', '.claude-plugin/plugin.json',
+                                              '.claude-plugin/icon.png', 'LICENSE.txt', 'README.md'})
+        tools = set()
+        for path in skills:
+            text = files[path].decode()
+            self.assertTrue(text.startswith(f"---\nname: {path.split('/')[1]}\ndescription: "))
+            self.assertIn('wait for explicit approval', text)
+            self.assertNotRegex(text.lower(), r'https?://|docker|\.env|/bin/|\x60{3}|metergraph-local-bundle')
+            tools.update(re.findall(r'\bmetergraph_([a-z_]+)\b', text))
+        self.assertEqual(tools, codex.TOOLS)
 
     def test_deterministic_package(self):
         codex.validate(self.files)

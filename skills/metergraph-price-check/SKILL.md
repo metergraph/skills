@@ -94,6 +94,11 @@ report that limitation and stop after the repository inventory.
    Use it to match an ID the lookup does not recognize to a catalog alias and
    to confirm a candidate exists before you price it. Its `catalog.version` is the catalog date for the report.
    The listing has no rates; only lookup returns prices.
+Before transmitting repository-derived identifiers, show the exact model,
+provider and channel values, the Metergraph lookup endpoint and the pricing
+purpose. Wait for explicit approval for that payload. If declined or unclear,
+stop at the local inventory. Ask again if the payload changes.
+
 2. **One batched lookup** for every model the code uses plus the candidates
    from step 3, up to 100 records:
 

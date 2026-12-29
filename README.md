@@ -17,11 +17,10 @@ through the Metergraph connection and key you give your agent.
 ## Hosted Codex and Claude plugins
 
 Edit the shared workflows in [feature design](skills/metergraph-feature/SKILL.md)
-and [workspace evidence](skills/metergraph-evidence/SKILL.md). Both packages
-consume these files verbatim. The Codex listing, icons, metadata-only OAuth
+and [workspace evidence](skills/metergraph-evidence/SKILL.md). The directory plugin shares the evidence workflow and uses its own feature draft in `claude/`. The Codex listing, icons, metadata-only OAuth
 configuration and connection-specific setup and telemetry instructions live
 under `codex/`. Claude uses the root `.mcp.json` for native HTTP OAuth discovery.
-Both packages target the same hosted endpoint. Claude also includes the full
+Both packages target the same hosted endpoint. The GitHub marketplace root retains the full
 skill set for separately configured CLI and customer-operated deployments. Never copy broader CLI permissions into hosted setup.
 
 Run `python3 scripts/build_plugin.py` to refresh Claude, then
@@ -35,7 +34,7 @@ either plugin. See [onboarding checks](ONBOARDING.md).
 Use repository `metergraph/skills`, branch `main`, and **plugin folder `plugin`**
 in the developer portal. The root is the development repository; submitting it
 also includes build/check scripts that the directory restricts to verified
-organizations. The generated `plugin/` folder contains all 15 skills, the HTTP MCP configuration, the plugin
+organizations. The generated `plugin/` folder contains four hosted skills (setup, feature, investigate and evidence), the HTTP MCP configuration, the plugin
 manifest, the square PNG icon, a short README and the license, with no scripts
 or symlinks. Existing CLI/skills.sh installation paths are unchanged.
 
