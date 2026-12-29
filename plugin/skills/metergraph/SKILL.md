@@ -5,6 +5,8 @@ description: Route Metergraph setup by client, execution runtime and deployment,
 
 # Use Metergraph with your agent
 
+For local model training and standalone inference, use `metergraph-train` on the customer’s machine.
+
 For hosted access through the Claude plugin, start with `metergraph-setup`
 and use its metadata-only connection. Stop after that workflow for connection
 or workspace questions. Continue with separate setup only for an explicit
