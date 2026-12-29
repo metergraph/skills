@@ -1,6 +1,7 @@
 {
   "name": "metergraph",
-  "version": "0.9.2",
+  "version": "0.9.3",
+  "privacyPolicyUrl": "https://www.metergraph.dev/privacy",
   "description": "Draft feature evals, plan Langfuse imports, assess fine-tuning and compare experiments alongside Metergraph setup, pricing, investigations and model swaps.",
   "author": {
     "name": "Metergraph",
