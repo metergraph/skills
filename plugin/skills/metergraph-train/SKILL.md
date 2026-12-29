@@ -13,8 +13,10 @@ Keep credentials, raw traces and model files out of chat and source control.
    outcome. Ask how the customer will judge success. Check
    `metergraph tools list --json` or MCP discovery and
    `metergraph_get_capabilities`. Use only tools available on this connection.
-   If training is missing, direct the person to Training in the app or ask
-   the workspace owner for model training access. Never broaden access yourself.
+   If training is missing, check that the CLI and deployment support it.
+   Existing sign-ins keep their permissions. The person can review a new
+   grant with `metergraph login --reconnect` or use Training in the app.
+   Never broaden access yourself.
 2. Use `metergraph_list_custom_models` to check for existing models.
    Call `metergraph_preview_training` with `kind` (response or decision),
    `workload`, `models` (source IDs), `start` inclusive and `end` exclusive
