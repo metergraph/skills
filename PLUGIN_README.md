@@ -11,8 +11,9 @@ alongside the existing price, setup and model swap workflows.
 
 ## Get started
 
-Install from the Metergraph marketplace in Claude Code with
-`/plugin install metergraph --marketplace metergraph/skills`.
+The plugin includes its skills and hosted MCP connection. No CLI is required
+for hosted access. For optional command-line tools and application setup,
+follow the [first trace guide](https://www.metergraph.dev/docs/start/first-trace/) yourself.
 
 Price checks and draft evals need no account. For hosted workspace questions,
 open `/mcp` in Claude Code, select the plugin's Metergraph server and authenticate
