@@ -35,7 +35,7 @@ either plugin. See [onboarding checks](ONBOARDING.md).
 Use repository `metergraph/skills`, branch `main`, and **plugin folder `plugin`**
 in the developer portal. The root is the development repository; submitting it
 also includes build/check scripts that the directory restricts to verified
-organizations. The generated `plugin/` folder contains all 15 skills, the HTTP MCP configuration, the plugin
+organizations. The generated `plugin/` folder contains the full skill set, the HTTP MCP configuration, the plugin
 manifest, the square PNG icon, a short README and the license, with no scripts
 or symlinks. Existing CLI/skills.sh installation paths are unchanged.
 
@@ -232,6 +232,14 @@ the report.
 | --- | --- |
 | [Feature design](skills/metergraph-feature/SKILL.md) | Turn a feature description into test cases, plan a Langfuse import or decide whether to try fine-tuning. Start here without traces. |
 | [Workspace evidence](skills/metergraph-evidence/SKILL.md) | Review suite results, estimates, experiments and drift using authorized metadata. Missing quality evidence stays unknown. |
+
+### Train a workspace model
+
+Use [metergraph-train](skills/metergraph-train/SKILL.md) with a CLI or MCP
+connection that offers training. For example, ask “Check whether my support
+tickets have enough examples to predict refusals. Show me the plan before
+training.” The skill previews data, asks for approval, follows the run and
+reports saved results. Hosted metadata-only connections cannot start jobs.
 
 ### The model-swap workflow
 
