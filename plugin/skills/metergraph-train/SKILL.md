@@ -13,10 +13,10 @@ Keep credentials, raw traces and model files out of chat and source control.
    outcome. Ask how the customer will judge success. Check
    `metergraph tools list --json` or MCP discovery and
    `metergraph_get_capabilities`. Use only tools available on this connection.
-   A Metadata sign-in is read-only. If training is missing, the person can
-   use a workspace key with Workspace details (Read) and Model training
-   (Write) via `--agent-token-file`, or use Training in the app. Never ask
-   for a key in chat or broaden access yourself.
+   If training is unavailable, check the workspace and access level.
+   Read-only access cannot start training. A person with permission can
+   use a Full access workspace key via `--agent-token-file` or open Training
+   in the app. Never ask for a key in chat or broaden access yourself.
 2. Use `metergraph_list_custom_models` to check for existing models.
    Call `metergraph_preview_training` with `kind` (response or decision),
    `workload`, `models` (source IDs), `start` inclusive and `end` exclusive
@@ -30,8 +30,10 @@ Keep credentials, raw traces and model files out of chat and source control.
      Choose a goal of precision, recall or balanced with the person.
    - Response models generate answers. Captured counts are capped and do
      not guarantee usable pairs. Check connection readiness, supported base
-     models for the chosen provider and saved evaluation revisions. If none
-     are suitable, resolve this in Training before starting.
+     models for the chosen provider and saved evaluation revisions. If the
+     count is zero, check the date range and whether content was captured.
+     If no evaluation is suggested, check the evaluation library for a
+     relevant saved revision or help the person set one up in the app.
 4. Stop for explicit approval of the exact training plan, including the model
    name and filters. For response training also obtain explicit approval
    for the provider, data sharing, evaluation calls and USD budget. Explain
