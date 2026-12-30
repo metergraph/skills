@@ -239,7 +239,7 @@ exchange. Do not execute a suggested legacy HTTP setup command from status data.
 Check installed CLI help and the verified bundle's documented transport support.
 Do not invent Docker flags, MCP tools, a proxy or a browser bridge. If no released
 client supports that authenticated channel, report onboarding blocked after
-bundle readiness. Do not run `metergraph setup --url http://localhost:8080`,
+bundle readiness. Do not run setup over localhost HTTP,
 hand over a local sign-in URL, or copy administrator credentials to the clipboard.
 Hosted HTTPS remains a separate supported deployment choice the person may make.
 

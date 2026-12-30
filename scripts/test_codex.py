@@ -17,6 +17,18 @@ class PluginTests(unittest.TestCase):
     def setUp(self):
         self.files = codex.expected_files()
 
+    def test_claude_installation_stays_with_the_user(self):
+        files = claude.expected_files()
+        manifest = json.loads(files['.claude-plugin/plugin.json'])
+        self.assertEqual(manifest['privacyPolicyUrl'], 'https://www.metergraph.dev/privacy')
+        self.assertIn(b'https://www.metergraph.dev/docs/start/first-trace/', files['README.md'])
+        for name, data in files.items():
+            if name.endswith('.md'):
+                text = ' '.join(data.decode().lower().split())
+                self.assertNotRegex(text, r'`metergraph (?:setup\b|skills? install\b)', name)
+                self.assertNotRegex(text, r'\b(?:npx|npm|brew|pipx?)\b[^.\n]{0,80}\bmetergraph-cli\b', name)
+                self.assertNotIn('/plugin install metergraph', text, name)
+
     def test_claude_http_and_workflow_parity(self):
         other = claude.expected_files()
         url = json.loads(self.files['.mcp.json'])['mcpServers']['metergraph']['url']
